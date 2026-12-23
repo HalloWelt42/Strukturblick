@@ -1327,3 +1327,61 @@ textarea {
   flex: 1;
   text-align: center;
 }
+
+/* Telefonbreite: das Befehlsfeld ist eine Lupe und klappt beim Antippen über den Kopf, damit alle Tasten im Bild bleiben;
+   im Fuß stehen nur Hilfe und die Fußzeile der Seite */
+@media (max-width: 599px) {
+  .kopf-rechts .pl-ort {
+    flex: none;
+    width: var(--knopf-hoehe);
+    height: var(--knopf-hoehe);
+  }
+  .kopf-rechts .befehl-feld {
+    width: 100%;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .kopf-rechts .befehl-feld input {
+    flex: none;
+    width: 0;
+    padding: 0;
+  }
+  .kopf-rechts .befehl-feld .rechts {
+    display: none;
+  }
+  .kopf-rechts .befehl-feld.offen {
+    position: fixed;
+    z-index: 5;
+    top: calc((var(--kopf-hoehe) - var(--knopf-hoehe)) / 2);
+    left: var(--a3);
+    right: var(--a3);
+    width: auto;
+    padding: 0 var(--a3);
+    gap: var(--a2);
+    cursor: text;
+  }
+  .kopf-rechts .befehl-feld.offen input {
+    flex: 1;
+  }
+  .kopf-rechts .pl-fenster {
+    position: fixed;
+    top: calc(var(--kopf-hoehe) + 4px);
+    left: var(--a3);
+    right: var(--a3);
+    width: auto;
+  }
+  .fuss {
+    gap: var(--a2);
+  }
+  .fuss > .teil,
+  .fuss .rechts > .teil:not(.fuss-knopf, seiten-fuss) {
+    display: none;
+  }
+  .fuss .rechts {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--a2);
+  }
+}

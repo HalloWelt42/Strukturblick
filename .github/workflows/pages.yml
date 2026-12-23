@@ -6,6 +6,9 @@ name: Pages
 on:
   push:
     branches: [main]
+  # täglich, damit die Zahl der Sterne stimmt
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +47,12 @@ jobs:
         run: npm run build:eigenstaendig
       - name: Entwürfe dazu
         run: cp -R entwuerfe frontend/dist-eigenstaendig/entwuerfe
+      # Fußzeile, Teilen, Installation als App und Betrieb ohne Netz; die Entwürfe bleiben, wie sie sind
+      - uses: HalloWelt42/appkern/oberflaeche/oeffentlich@oeffentlich-1
+        with:
+          ordner: frontend/dist-eigenstaendig
+          dienst: true
+          ohne: entwuerfe
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist-eigenstaendig

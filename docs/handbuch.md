@@ -441,6 +441,10 @@ Der Bau nimmt als Basis den Unterpfad des Repos (`STRUKTURBLICK_BASIS=/<Repo>/`,
 selbst. Ohne die Variable baut Vite mit der Basis `/` (Server auf pi5b, der jeden Weg ohne Dateiendung mit der
 Startseite beantwortet).
 
+Danach stattet die gemeinsame Aktion des Appkerns (`oberflaeche/oeffentlich`) die Seite aus: Teilen im Kopf, im Fuß
+GitHub mit der Zahl der Sterne und die Kaffeekasse, dazu Installation als App und Betrieb ohne Netz. Der Ablauf läuft
+zusätzlich einmal täglich, damit die Zahl der Sterne stimmt. In der Bauart mit Server gibt es diese Teile nicht.
+
 Probe: `https://hallowelt42.github.io/Strukturblick/` zeigt den Arbeitsplatz ohne Anmeldung; eine hineingezogene
 Datei erscheint im Baum, nach dem Neuladen ist sie noch da. In der Ablage einen Ordner anlegen und die Datei dorthin
 verschieben; die Leiste zeigt den Ordner.

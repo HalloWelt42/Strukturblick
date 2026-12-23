@@ -2,6 +2,7 @@
   // Kopf: Marke, Reiter der offenen Dokumente, Rückgängig und Wiederholen, Befehlsfeld, Anzeige (Thema, Schrift).
   // Die Knöpfe führen Aktionen aus dem Register aus; Titel und Kürzel kommen von dort.
   import { arbeitsplatz } from "../../zustand/arbeitsplatz.svelte";
+  import { BAUART } from "../../zustand/app";
   import { kontext } from "../bausteine/kontextstand.svelte";
   import { reiterMenue } from "../aktionen/kontextmenues";
   import { aktion } from "../aktionen/aktionen";
@@ -40,11 +41,27 @@
       <i class="fa-solid {vor.symbol}"></i>
     </button>
     <Befehlsfeld />
+    {#if BAUART === "eigenstaendig"}<seiten-teilen></seiten-teilen>{/if}
     <Anzeigewahl />
   </div>
 </header>
 
 <style>
+  /* wie .knopf.nur-symbol daneben */
+  seiten-teilen {
+    --seite-taste: var(--knopf-hoehe);
+    font-size: var(--klein);
+  }
+  seiten-teilen::part(taste) {
+    border-radius: var(--r-knopf);
+    background-color: var(--flaeche-panel-2);
+    background-image: var(--erhaben);
+    box-shadow: var(--kante), 0 1px 2px rgb(0 0 0 / calc(0.25 * var(--tiefe)));
+    color: var(--text-1);
+  }
+  seiten-teilen::part(taste):hover {
+    background-color: var(--flaeche-panel);
+  }
   .reiter-knopf {
     display: flex;
     align-items: center;
